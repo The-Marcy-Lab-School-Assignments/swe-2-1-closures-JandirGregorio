@@ -18,7 +18,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-The core principles of **encapsulation** are separation of concers, data privacy, and the bundling of data and methods into a single object. You can have an object with data and methods that follow a similar functionality. **Encapsulation** also offers the (((feature))) of having data that cannot be accessed or modified outside the function where it exists. It promises consistent and predictable code.
+The core principles of **encapsulation** are data privacy, and the bundling of data and methods into a single object. **Encapsulation** also offers the option of having data that cannot be accessed or modified outside the function where it exists. It helps maintain consistent and predictable code.
 
 ---
 
@@ -40,9 +40,9 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-**Closure** refers to a function that exists within a function, an outer and an inner function. Usually the inner function references the data passed in to the outter function or the data within the outter function's scope.
+**Closure** refers to a function that exists within a function: an outer and an inner function. The inner function can reference the data within the outer function's scope even after the outter function has finished executing.
 
-In the example above, the outter function is `multiplyNumsBy` and the inner function is the callback passed into `map`: `(num) => num * multiplier`. The anonymous callback references the parameter passed into `multiplyNumsBy`.
+In the example above, the outter function is `multiplyNumsBy` and the inner function is the callback passed into `map`: `(num) => num * multiplier`. The inner function references the multiplier parameter from the outer function.
 
 ---
 
@@ -57,7 +57,7 @@ const makeAnimal = (name, species, sound) => {
   const animal = {
     name: name,
     species: species,
-    makeNoise: () => {
+    makeNoise = () => {
       console.log(`${this.name} the ${this.species} says ${sound}`);
     },
   };
@@ -79,19 +79,19 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-The `this` keyword references the object that is currently being used in.
+The `this` keyword refers to the object that is currently executing blocks of code. This could be data, methods, or nothing depending on the scope of `this`.
 
-The problem is that `makeNoise()` is declared as an **arrow function**. The function tries to access the data within the object using `this`. However, when it uses `this`, it's referencing its parent's scope. In this case, the `animal` object's scope is the global object. Since `name` and `species` do not exist in the global object, they cannot be referenced. This is why it's returning undefined instead of the values.
+The problem is that `makeNoise()` is declared as an **arrow function**. The function tries to access the data within the object using `this`. However, when it uses `this`, it's referencing the global object. Since `name` and `species` do not exist in the global object, they cannot be referenced. This is why it's returning undefined instead of the values held by the arguments.
 
-To fix this, we need to do the following:
+To fix this, we can change the arrow function to a function expression.
 
 ```js
 const makeAnimal = (name, species, sound) => {
   const animal = {
     name: name,
     species: species,
-    makeNoise: () => {
-      console.log(`${name} the ${species} says ${sound}`);
+    makeNoise() {
+      console.log(`${this.name} the ${this.species} says ${sound}`);
     },
   };
   return animal;
